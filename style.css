@@ -138,6 +138,30 @@ a{color:inherit}
 }
 .accepted-track{font-size:15px; font-weight:600; color:var(--ink-2)}
 .accepted-loc{font-size:14px; color:var(--muted)}
+.accepted-dl{
+  font-size:14px; color:var(--muted); text-decoration:none; white-space:nowrap;
+  transition:color .14s;
+}
+.accepted-dl:hover{color:var(--accent)}
+.accepted-dl .lk-go{margin-left:3px}
+.accepted-dl:hover .lk-go{color:var(--accent); transform:translate(2px,-2px)}
+
+.talk{display:flex; align-items:baseline; flex-wrap:wrap; gap:6px 9px; margin:12px 0 0}
+.talk-tag{
+  font-family:var(--font-m); font-style:normal; font-size:9px; font-weight:500;
+  letter-spacing:.08em; text-transform:uppercase; color:var(--muted);
+  padding:1px 5px; border-radius:4px; background:var(--surface-2);
+  border:1px solid var(--line); flex:none;
+}
+.talk a{
+  font-size:14px; line-height:1.55; color:var(--ink-2); text-decoration:none;
+  transition:color .14s;
+}
+.talk a:hover{color:var(--accent)}
+.talk-dim{color:var(--muted)}
+.talk-dot{color:var(--line-strong); padding:0 2px}
+.talk .lk-go{margin-left:4px}
+.talk a:hover .lk-go{color:var(--accent); transform:translate(2px,-2px)}
 
 .title-row{
   margin-top:0;
@@ -937,6 +961,8 @@ html.lb-open{overflow:hidden}
   .byline{flex-wrap:wrap; justify-content:flex-start; margin-top:20px}
   .authors{font-size:17.5px}
   .affil{font-size:14px}
+  .talk{gap:4px 8px}
+  .talk a{font-size:13px}
 
   .links{grid-template-columns:repeat(2, minmax(0,1fr)); margin-top:24px}
   .lk{justify-content:flex-start; padding:12px 10px}
