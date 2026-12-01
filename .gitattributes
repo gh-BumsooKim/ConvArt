@@ -4,8 +4,15 @@
 *.webp binary
 *.mp4 binary
 
-# Hugging Face Spaces / model repos track these with LFS
+# Checkpoints are never committed here (see .gitignore), but if a fork keeps
+# one, it belongs in LFS.
 *.ckpt filter=lfs diff=lfs merge=lfs -text
 *.safetensors filter=lfs diff=lfs merge=lfs -text
 *.pt filter=lfs diff=lfs merge=lfs -text
 *.pth filter=lfs diff=lfs merge=lfs -text
+
+# Vendored Zero123 / latent-diffusion code, kept verbatim so the backbone
+# loads the official checkpoint unchanged. It is 84% of the Python here, which
+# would otherwise make the language bar describe someone else's work.
+# Attribution is in NOTICE.md and licenses/; this only fixes the accounting.
+convart/ldm/** linguist-vendored
