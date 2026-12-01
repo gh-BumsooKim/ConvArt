@@ -1,0 +1,78 @@
+# ConvArt - default configuration (the settings reported in the paper).
+#
+# Override without editing this file, in increasing order of priority:
+#   1. configs/local.yaml           (git-ignored; copy configs/local.example.yaml)
+#   2. environment variables        (CONVART_CKPT, CONVART_WEIGHTS_REPO, ...)
+#   3. key=value on the command line, e.g.  sampling.num_candidates=8
+
+seed: 42
+
+backbone:
+  # Architecture definition of Zero123-XL. Ships with this repository.
+  arch_config: configs/zero123-xl.yaml
+
+  # Local checkpoint. Relative paths resolve against the repository root.
+  # Override with $CONVART_CKPT. See README for how to obtain it.
+  checkpoint: weights/zero123-xl.ckpt
+
+  # Fallback when the local file is missing: a pruned fp16 mirror of the official
+  # checkpoint (~2 GB instead of ~15 GB), so a fresh clone runs with no setup.
+  # It is a mirror, not a relicensing - see NOTICE.md. Set repo_id to null to
+  # disable the fallback entirely. Private or gated repositories authenticate
+  # with $HF_TOKEN, read from the environment only - never store a token here.
+  hub:
+    repo_id: BumsooKim00/ConvArt-weights  # $CONVART_WEIGHTS_REPO
+    filename: zero123-xl-fp16.ckpt        # $CONVART_WEIGHTS_FILE
+    revision: main                        # $CONVART_WEIGHTS_REVISION
+
+  # Frees the VAE decoder to save VRAM. Not usable here: ConvArt decodes images.
+  vram_optimized: false
+
+# Orthogonal spherical conditioning (paper Sec. 3.1).
+conditioning:
+  delta_deg: 90.0    # relative offset between the two inputs; pi/2 = orthogonal
+  theta: [0.0, 0.0]  # elevation of each input, degrees
+  radius: [1.0, 1.0] # radius of each input
+
+# Per-instance fine-tuning (paper Sec. 3.2).
+# Measured on an RTX 3090: 68.9 s and 15.3 GB peak at batch_size 16. Halving
+# batch_size roughly halves both (8 -> 36.8 s / 10.1 GB), at some cost in how
+# settled the loss is; see the table in README.md.
+tuning:
+  lora_rank: 12
+  lora_target_modules: [CrossAttention, GEGLU]
+  steps: 60
+  batch_size: 16
+  # Dataloader workers. 0 keeps everything in-process, which is what Windows and
+  # Hugging Face Spaces want; the two inputs are already resident in memory, so
+  # extra workers buy little.
+  num_workers: 0
+  optimizer:
+    name: Adam
+    args:
+      lr: 1.0e-3
+      betas: [0.9, 0.999]
+  scheduler:
+    name: MultiStepLR
+    args:
+      milestones: [25]
+      gamma: 0.1
+
+# Inference exploration (paper Sec. 3.3).
+sampling:
+  # Condition weights are spread evenly over [v_min, v_max).
+  # v = 0 and v = 1 reproduce the inputs; v > 1 continues past them.
+  # v_max = 4 is a full revolution at delta = 90 deg.
+  num_candidates: 24
+  v_min: 0.0
+  v_max: 4.0
+  guidance_scale: 3.0   # classifier-free guidance, omega
+  ddim_steps: 50        # T
+  ddim_eta: 1.0         # eta
+  batch_size: 8
+
+output:
+  dir: outputs          # $CONVART_OUTPUT_DIR
+  grid_columns: 8
+  save_grid: true
+  save_lora: false

@@ -1,0 +1,40 @@
+{
+ "seed": 42,
+ "guidance_scale": 3.0,
+ "candidates": [
+  {
+   "file": "v000.webp",
+   "caption": "v = 0.00"
+  },
+  {
+   "file": "v050.webp",
+   "caption": "v = 0.50"
+  },
+  {
+   "file": "v100.webp",
+   "caption": "v = 1.00"
+  },
+  {
+   "file": "v150.webp",
+   "caption": "v = 1.50"
+  },
+  {
+   "file": "v200.webp",
+   "caption": "v = 2.00"
+  },
+  {
+   "file": "v250.webp",
+   "caption": "v = 2.50"
+  },
+  {
+   "file": "v300.webp",
+   "caption": "v = 3.00"
+  },
+  {
+   "file": "v350.webp",
+   "caption": "v = 3.50"
+  }
+ ],
+ "tune_seconds": 78.0,
+ "sample_seconds": 13.3
+}

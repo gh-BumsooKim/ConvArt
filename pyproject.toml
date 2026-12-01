@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "convart"
+version = "0.1.0"
+description = "Convention-Aware Creative Synthesis via Diffusion for Design Domains (SIGGRAPH Asia 2026 TC)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [
+  { name = "Bumsoo Kim" },
+  { name = "Sanghyun Seo" },
+]
+keywords = ["diffusion", "generative-design", "creative-synthesis", "lora", "siggraph-asia"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Multimedia :: Graphics",
+]
+dependencies = [
+  "torch",
+  "torchvision",
+  "setuptools<81",          # pytorch-lightning 2.0.9 imports pkg_resources
+  "diffusers==0.21.2",
+  "transformers==4.28.1",
+  "pytorch-lightning==2.0.9",
+  "taming-transformers-rom1504",
+  "einops",
+  "jaxtyping",
+  "typeguard",
+  "kornia",
+  "omegaconf",
+  "numpy",
+  "opencv-python-headless",
+  "pillow",
+  "tqdm",
+  "huggingface_hub==0.25.2",   # last release with cached_download, which diffusers 0.21.2 needs
+]
+
+[project.optional-dependencies]
+app = ["gradio>=4.44"]
+
+[project.urls]
+"Project page" = "https://bumsookim00.com/ConvArt/"
+"Source" = "https://github.com/gh-BumsooKim/ConvArt"
+
+[tool.setuptools.packages.find]
+include = ["convart*"]

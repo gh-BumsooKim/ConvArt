@@ -1,0 +1,30 @@
+# Byte-compiled
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Editors
+.vscode/
+.idea/
+*.code-workspace
+.DS_Store
+
+# Machine-specific config and credentials - never commit these
+configs/local.yaml
+.env
+*.env
+
+# Model weights and adapters
+weights/
+*.ckpt
+*.safetensors
+*.pt
+*.pth
+
+# Run outputs
+outputs/
+demo_outputs/
+gradio_cached_examples/
+*.log

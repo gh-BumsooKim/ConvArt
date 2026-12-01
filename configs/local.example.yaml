@@ -1,0 +1,17 @@
+# Copy to configs/local.yaml (git-ignored) for machine-specific settings.
+# Anything here overrides configs/convart.yaml.
+#
+# Never put a Hugging Face token, an API key or any other credential in this
+# file. Credentials are read from the environment only ($HF_TOKEN).
+
+backbone:
+  # Absolute path to your local Zero123-XL checkpoint.
+  checkpoint: /path/to/zero123-xl.ckpt
+
+  # ...or point the Hub fallback somewhere else than the default mirror.
+  # hub:
+  #   repo_id: your-name/your-weights
+  #   filename: zero123-xl-fp16.ckpt
+
+output:
+  dir: /path/to/outputs
