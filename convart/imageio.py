@@ -52,7 +52,7 @@ def load_input(image: ImageLike, resolution: int = RESOLUTION) -> torch.Tensor:
 
 
 def to_numpy(image: torch.Tensor) -> np.ndarray:
-    """``[3, H, W]`` in ``[0, 1]`` -> HWC uint8, ready for Gradio / PIL."""
+    """``[3, H, W]`` in ``[0, 1]`` -> HWC uint8, ready for PIL or any image sink."""
     array = image.detach().clamp(0, 1).permute(1, 2, 0).cpu().numpy()
     return (array * 255).round().astype(np.uint8)
 

@@ -39,8 +39,6 @@ dependencies = [
   "huggingface_hub==0.25.2",   # last release with cached_download, which diffusers 0.21.2 needs
 ]
 
-[project.optional-dependencies]
-app = ["gradio>=4.44"]
 
 [project.urls]
 "Project page" = "https://bumsookim00.com/ConvArt/"

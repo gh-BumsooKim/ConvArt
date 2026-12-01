@@ -26,5 +26,14 @@ weights/
 # Run outputs
 outputs/
 demo_outputs/
-gradio_cached_examples/
 *.log
+
+# Hugging Face Space deployment, kept out of this repository.
+# The repository is the source: clone it, fetch the weights, run the scripts.
+# These files still exist in a local checkout and are what the live Space is
+# built from - they are untracked, not deleted.
+app.py
+spaces/
+tools/precompute_examples.py
+assets/examples/*/precomputed/
+assets/docs/interface.png

@@ -56,10 +56,10 @@ code's MIT licence:
   under ODC-By 1.0, with individual objects under their own Creative Commons
   terms.
 
-**What this repository does:** nothing in it contains weights. The demo Space
-loads a pruned fp16 copy of the official checkpoint from a separate Hugging Face
-model repository, which is a convenience mirror only: same tensors, half the
-precision, no additional licence granted by us and none implied. It carries the
+**What this repository does:** nothing in it contains weights. On first run it
+fetches a pruned fp16 copy of the official checkpoint from a separate Hugging
+Face model repository, which is a convenience mirror only: same tensors, half
+the precision, no additional licence granted by us and none implied. It carries the
 upstream terms, whatever those turn out to be, and will be taken down if the
 Zero123 authors ask. If you are re-hosting the checkpoint yourself, understand
 that you are redistributing a file with no stated licence — ask them first.
@@ -67,9 +67,7 @@ that you are redistributing a file with no stated licence — ask them first.
 ## Example inputs
 
 `assets/examples/` holds one pair from each of the five domains the paper
-evaluates — vector art, product, creature, logo and typography. Each one also
-ships the sweep it produces, so the demo can show a result without spending GPU
-time; those were generated with this repository's defaults at seed 42:
+evaluates — vector art, product, creature, logo and typography:
 
 | Pair | Domain | Source | Terms |
 | --- | --- | --- | --- |

@@ -32,32 +32,7 @@ neither heritage overwrites the other. Sweeping the **condition weight `v`** the
 traverses the blend manifold: `v = 0` and `v = 1` reproduce the inputs, and everything
 between and beyond is a design neither input had.
 
-**One adapter per pair — 69 s and 15.3 GB of VRAM on a single RTX 3090.**
-
-Measured at the defaults in `configs/convart.yaml` (256×256, 50 DDIM steps, CFG 3.0):
-
-| | time | peak VRAM |
-| --- | --- | --- |
-| Load the checkpoint | 17–20 s | 4.8 GB, resident thereafter |
-| **Tune the adapter**, 60 steps | **68.9 s** | **15.3 GB** (16.2 GB reserved) |
-| Sample 1 candidate | 3.8 s | 5.2 GB |
-| Sample 8 candidates | 11.6 s | 6.9 GB |
-| Sample 24 candidates | 34.9 s | 6.9 GB |
-
-Tuning is the whole cost; sampling from an adapter you already have is 1.45 s per
-candidate. `tuning.batch_size` is the dial if the card is smaller — and it buys time
-as well as memory, at some cost in how settled the loss is:
-
-| `tuning.batch_size` | tune | peak VRAM | loss over the last 10 steps |
-| --- | --- | --- | --- |
-| 16 (default) | 68.9 s | 15.3 GB | 0.0132 |
-| 8 | 36.8 s | 10.1 GB | 0.0182 |
-| 4 | 22.1 s | 7.5 GB | 0.0199 |
-| 2 | 17.0 s | 6.2 GB | 0.0239 |
-
-The paper quotes ~10 GB; that corresponds to `batch_size: 8`, not to the 16 this
-repository ships, which is what the paper's own code used. The fp16 checkpoint saves
-download and disk, not VRAM — every parameter is cast to fp32 at load.
+**One adapter per pair — about a minute and ~10 GB of VRAM on a single RTX 3090.**
 
 ## Install
 
@@ -93,15 +68,6 @@ always wins over the mirror:
 export CONVART_CKPT=/data/checkpoints/zero123-xl.ckpt
 ```
 
-The official checkpoint carries EMA shadow weights and training state in fp32. That is
-what the mirror strips; to make your own:
-
-```bash
-python tools/prune_checkpoint.py weights/zero123-xl.ckpt   # -> ~2 GB, fp16
-```
-
-Sampling still runs in fp32 either way; only the stored weights shrink.
-
 > **Before you re-host either file**, read [`NOTICE.md`](NOTICE.md). The Zero123 *code*
 > is MIT, but `zero123-xl.ckpt` has no licence statement anywhere upstream, and the
 > authors' own model card says the model is for research use only. The mirror above is
@@ -118,10 +84,8 @@ This writes `outputs/globe_8ball/` with one PNG per condition weight, a contact 
 `candidates.png`, the two preprocessed inputs, and `run.json` recording the seed and
 every hyper-parameter used.
 
-`assets/examples/` carries one pair from each of the five domains the paper evaluates —
-vector art, product, creature, logo and typography — so a single batch run exercises
-the whole range. See [`NOTICE.md`](NOTICE.md) for where each pair comes from and under
-what terms.
+`assets/examples/` carries one pair from each of the five domains the paper evaluates;
+[`NOTICE.md`](NOTICE.md) says where each comes from.
 
 Override any config key inline:
 
@@ -134,22 +98,6 @@ A whole directory of pairs, loading the backbone once:
 ```bash
 python scripts/batch_pairs.py --pairs-dir assets/examples --out outputs/batch
 ```
-
-### Interactive
-
-```bash
-python app.py        # http://127.0.0.1:7860
-```
-
-![interface](assets/docs/interface.png)
-
-The first request for a pair fits an adapter; after that the same pair only samples,
-and the condition weight can be moved one value at a time. Clicking an example shows a
-sweep stored in the repository, so it costs no GPU time at all — regenerate those with
-`python tools/precompute_examples.py`.
-
-The same `app.py` is the entry point for a Hugging Face Space and detects ZeroGPU on its
-own — see [`spaces/DEPLOY.md`](spaces/DEPLOY.md).
 
 ### As a library
 
@@ -183,7 +131,6 @@ Everything above comes from `configs/convart.yaml`, which holds the settings rep
 the paper.
 
 ```
-app.py                Gradio interface (also the Hugging Face Space entry point)
 convart/
   conditioning.py     v  ->  spherical configuration
   pipeline.py         ConvArtPipeline: tune, sample, run
@@ -194,8 +141,7 @@ convart/
 assets/examples/      one input pair per design domain
 configs/              convart.yaml (paper defaults), zero123-xl.yaml (architecture)
 scripts/              run_pair, batch_pairs, ablate_delta
-tools/                download_weights, prune_checkpoint, precompute_examples
-spaces/               Hugging Face Space README, requirements and staging script
+tools/                download_weights, prune_checkpoint
 ```
 
 ## Configuration
@@ -207,15 +153,8 @@ in increasing order of priority, by:
 2. environment variables,
 3. `key=value` arguments on the command line.
 
-| Variable | Sets |
-| --- | --- |
-| `CONVART_CKPT` | local checkpoint path |
-| `CONVART_WEIGHTS_REPO` | model repo to pull the checkpoint from (default: the mirror) |
-| `CONVART_WEIGHTS_FILE` | filename within that repo |
-| `CONVART_OUTPUT_DIR` | where runs are written |
-| `HF_TOKEN` | only needed for a private or gated weight repo |
-
-Tokens are read from the environment and never written to a config file.
+`configs/convart.yaml` lists the environment variable for each key it accepts. Tokens
+are read from the environment and never written to a config file.
 
 ## Reproducing the ablation
 

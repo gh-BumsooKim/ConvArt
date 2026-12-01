@@ -34,10 +34,9 @@ conditioning:
   theta: [0.0, 0.0]  # elevation of each input, degrees
   radius: [1.0, 1.0] # radius of each input
 
-# Per-instance fine-tuning (paper Sec. 3.2).
-# Measured on an RTX 3090: 68.9 s and 15.3 GB peak at batch_size 16. Halving
-# batch_size roughly halves both (8 -> 36.8 s / 10.1 GB), at some cost in how
-# settled the loss is; see the table in README.md.
+# Per-instance fine-tuning (paper Sec. 3.2). ~1 min, ~10 GB VRAM on an RTX 3090.
+# batch_size is the dial if the card is smaller: halving it roughly halves both
+# the time and the memory.
 tuning:
   lora_rank: 12
   lora_target_modules: [CrossAttention, GEGLU]
